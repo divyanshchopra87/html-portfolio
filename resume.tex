@@ -1,0 +1,236 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Your Name} \\ \vspace{1pt}
+    \small \raisebox{-0.1\height}\faPhone\ 123-456-7890 ~ \href{mailto:your.email@example.com}{\raisebox{-0.2\height}\faEnvelope\  \underline{your.email@example.com}} ~ 
+    \href{https://linkedin.com/in/yourusername/}{\raisebox{-0.2\height}\faLinkedin\ \underline{linkedin.com/in/yourusername}}  ~
+    \href{https://github.com/yourusername}{\raisebox{-0.2\height}\faGithub\ \underline{github.com/yourusername}} ~
+    \href{https://yourwebsite.com}{\raisebox{-0.2\height}\faGlobe\ \underline{yourwebsite.com}}
+    \vspace{-8pt}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Professional Summary}
+  \small{Experienced software engineer with 3+ years of experience in full-stack development, specializing in modern web technologies and cloud platforms. Proven track record of delivering scalable solutions and leading cross-functional teams to achieve business objectives.}
+\vspace{-10pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Senior Software Engineer}{Jan 2022 -- Present}
+      {Tech Company Name}{City, State}
+      \resumeItemListStart
+        \resumeItem{Led development of microservices architecture serving 1M+ daily active users, resulting in 40\% improvement in application performance}
+        \resumeItem{Implemented CI/CD pipelines using Docker and Kubernetes, reducing deployment time by 60\%}
+        \resumeItem{Mentored 3 junior developers and conducted code reviews, improving team code quality by 25\%}
+        \resumeItem{Collaborated with product managers and designers to deliver 5 major features on time and within budget}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Software Engineer}{Jun 2020 -- Dec 2021}
+      {Previous Company Name}{City, State}
+      \resumeItemListStart
+        \resumeItem{Developed and maintained RESTful APIs using Node.js and Express.js, serving 500K+ requests daily}
+        \resumeItem{Built responsive web applications using React.js and TypeScript, improving user engagement by 30\%}
+        \resumeItem{Optimized database queries and implemented caching strategies, reducing response time by 45\%}
+        \resumeItem{Participated in agile development process and contributed to technical documentation}
+    \resumeItemListEnd
+
+    \resumeSubheading
+      {Junior Software Developer}{Sep 2019 -- May 2020}
+      {Startup Company Name}{City, State}
+      \resumeItemListStart
+        \resumeItem{Assisted in developing mobile-responsive web applications using HTML5, CSS3, and JavaScript}
+        \resumeItem{Collaborated with senior developers on bug fixes and feature enhancements}
+        \resumeItem{Participated in daily standups and sprint planning meetings}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-5pt}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{E-Commerce Platform} $|$ \emph{React, Node.js, MongoDB, Stripe API}}{2023}
+          \resumeItemListStart
+            \resumeItem{Built a full-stack e-commerce platform with user authentication, payment processing, and order management}
+            \resumeItem{Implemented real-time inventory tracking and automated email notifications}
+            \resumeItem{Deployed on AWS with load balancing and auto-scaling capabilities}
+          \resumeItemListEnd
+          \vspace{-13pt}
+      \resumeProjectHeading
+          {\textbf{Task Management App} $|$ \emph{Vue.js, Python, PostgreSQL, Docker}}{2022}
+          \resumeItemListStart
+            \resumeItem{Developed a collaborative task management application with real-time updates using WebSockets}
+            \resumeItem{Implemented role-based access control and team collaboration features}
+            \resumeItem{Achieved 95\% test coverage using Jest and Pytest}
+          \resumeItemListEnd 
+          \vspace{-13pt}
+      \resumeProjectHeading
+          {\textbf{Weather Analytics Dashboard} $|$ \emph{Python, Flask, D3.js, OpenWeatherMap API}}{2021}
+          \resumeItemListStart
+            \resumeItem{Created an interactive dashboard displaying weather trends and forecasts for multiple cities}
+            \resumeItem{Implemented data visualization using D3.js charts and graphs}
+            \resumeItem{Set up automated data collection and processing pipeline}
+          \resumeItemListEnd 
+    \resumeSubHeadingListEnd
+\vspace{-15pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University Name}{City, State}
+      {Bachelor of Science in Computer Science}{Sep 2015 -- May 2019}
+      \resumeItemListStart
+        \resumeItem{Relevant Coursework: Data Structures, Algorithms, Software Engineering, Database Systems, Computer Networks}
+        \resumeItem{GPA: 3.7/4.0}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: JavaScript, TypeScript, Python, Java, C++, SQL, HTML5, CSS3} \\
+     \textbf{Frameworks/Libraries}{: React.js, Vue.js, Node.js, Express.js, Django, Flask, Spring Boot} \\
+     \textbf{Databases}{: PostgreSQL, MongoDB, MySQL, Redis} \\
+     \textbf{Cloud/DevOps}{: AWS, Azure, Docker, Kubernetes, Jenkins, Git, CI/CD} \\
+     \textbf{Tools}{: VS Code, IntelliJ IDEA, Postman, Jira, Figma}
+    }}
+ \end{itemize}
+ \vspace{-16pt}
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{AWS Certified Solutions Architect - Associate} (2023) \\
+     \textbf{Google Cloud Professional Developer} (2022) \\
+     \textbf{MongoDB Certified Developer} (2021)
+    }}
+ \end{itemize}
+ \vspace{-16pt}
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Employee of the Quarter} - Q3 2023, Tech Company Name \\
+     \textbf{Hackathon Winner} - Best Innovation Award, Company Hackathon 2022 \\
+     \textbf{Open Source Contributor} - 500+ contributions to various GitHub projects
+    }}
+ \end{itemize}
+
+\end{document}
