@@ -1,0 +1,123 @@
+% Minimal, ATS-friendly LaTeX resume template
+% Compile with: pdflatex resume.tex
+\documentclass[10pt,letterpaper]{article}
+
+% ---- Encoding & fonts (pdflatex-friendly) ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+
+% ---- Page layout ----
+\usepackage[margin=0.7in]{geometry}
+\usepackage{parskip}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagenumbering{gobble}
+
+% ---- Utilities ----
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+
+% ---- Section formatting ----
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{6pt}
+
+% ---- List formatting ----
+\setlist[itemize]{left=1.3em,label=\textbullet,topsep=2pt,itemsep=2pt,parsep=0pt}
+
+% ---- Helpers ----
+\newcommand{\tightspace}{\hspace{0.25em}}
+\newcommand{\separator}{\tightspace\textbar\tightspace}
+
+% Name and contact line
+\newcommand{\resumename}[1]{\def\@resumename{#1}}
+\newcommand{\resumerole}[1]{\def\@resumerole{#1}}
+\newcommand{\resumecontact}[1]{\def\@resumecontact{#1}}
+\makeatletter
+\newcommand{\ResumeHeader}{%
+  {\Large\bfseries\@resumename}\\[1pt]
+  {\normalsize\@resumerole}\\[-2pt]
+  {\small\@resumecontact}\par\vspace{6pt}
+}
+\makeatother
+
+% Subheading: Company/School, Location — Role, Dates
+\newcommand{\ResumeSubheading}[4]{%
+  \textbf{#1} \hfill {\small #2}\\
+  \textit{#3} \hfill {\small #4}\vspace{2pt}
+}
+
+% Bullet item helper
+\newcommand{\ResumeItem}[1]{\item #1}
+
+% ---- Begin document ----
+\begin{document}
+
+% ===== Header (EDIT THESE) =====
+\resumename{Your Name}
+\resumerole{Your Target Role (e.g., Software Engineer)}
+\resumecontact{\href{mailto:you@example.com}{you@example.com} \separator (123)\,456\,7890 \separator City, ST \separator \href{https://linkedin.com/in/your-handle}{linkedin.com/in/your-handle} \separator \href{https://github.com/your-handle}{github.com/your-handle}}
+
+\ResumeHeader
+
+% ===== Summary =====
+\section*{Summary}
+Results-driven professional with X+ years of experience in KEY SKILLS. Proven impact in OUTCOME/ACHIEVEMENT. Seeking to contribute to COMPANY/TEAM by DOING WHAT.
+
+% ===== Skills =====
+\section*{Skills}
+\textbf{Languages:} Python, JavaScript, TypeScript, Go\\
+\textbf{Frameworks:} React, Node.js, FastAPI, Django\\
+\textbf{Cloud/DevOps:} AWS, Docker, Kubernetes, Terraform\\
+\textbf{Data:} PostgreSQL, Redis, Snowflake, Airflow
+
+% ===== Experience =====
+\section*{Experience}
+\ResumeSubheading{Company Name}{City, ST}{Job Title}{Month YYYY -- Present}
+\begin{itemize}
+  \ResumeItem{Led PROJECT/INITIATIVE that achieved QUANTIFIED RESULT (e.g., reduced costs by 25\%, improved latency by 120ms).}
+  \ResumeItem{Designed and implemented KEY FEATURE using TECH, impacting N users/customers.}
+  \ResumeItem{Collaborated with X engineers and Y stakeholders; established PROCESS that improved DELIVERY METRIC.}
+\end{itemize}
+
+\ResumeSubheading{Company Name}{City, ST}{Prior Job Title}{Month YYYY -- Month YYYY}
+\begin{itemize}
+  \ResumeItem{Built/maintained SYSTEM using TECH; improved RELIABILITY/PERFORMANCE (metric).}
+  \ResumeItem{Automated WORKFLOW with TOOL leading to TIME SAVED per week.}
+\end{itemize}
+
+% ===== Projects (optional if early career) =====
+\section*{Projects}
+\textbf{Project Name} \hfill {\small TECHS}\\
+Short description of what the project does and the impact or metrics. Link: \href{https://example.com}{example.com}
+
+\vspace{2pt}
+\textbf{Another Project} \hfill {\small TECHS}\\
+One-liner on outcomes, users, or performance. Link: \href{https://github.com/your-handle/repo}{github.com/your-handle/repo}
+
+% ===== Education =====
+\section*{Education}
+\ResumeSubheading{University Name}{City, ST}{Degree (e.g., B.S. in Computer Science)}{Month YYYY}
+\begin{itemize}
+  \ResumeItem{GPA: X.XX/4.00 (if \(\geq 3.5\)). Relevant coursework: COURSE, COURSE, COURSE.}
+\end{itemize}
+
+% ===== Additional (certifications, awards, volunteering) =====
+% \section*{Additional}
+% \begin{itemize}
+%   \ResumeItem{Certification: NAME (YYYY).}
+%   \ResumeItem{Award: NAME (YYYY).}
+%   \ResumeItem{Volunteer: ORG, ROLE (YYYY--YYYY).}
+% \end{itemize}
+
+% ---- Notes ----
+% 1. Keep it to 1 page for \(< 10\) years experience.
+% 2. Start bullets with strong verbs; quantify results.
+% 3. Avoid text boxes/tables/graphics for ATS; this template uses simple text.
+% 4. Export to PDF.
+
+\end{document}
