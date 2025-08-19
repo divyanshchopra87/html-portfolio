@@ -1,0 +1,141 @@
+% A clean, ATS-friendly LaTeX resume template
+% Build with: make or: pdflatex resume.tex
+
+\documentclass[10pt,letterpaper]{article}
+
+% Encoding and fonts (portable across TeX installations)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\usepackage{lmodern}
+
+% Layout and spacing
+\usepackage[letterpaper,margin=0.7in]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% Configure hyperlinks
+\hypersetup{
+  colorlinks=true,
+  urlcolor=black,
+  linkcolor=black,
+  citecolor=black
+}
+
+% Colors
+\definecolor{accent}{HTML}{0F6CBD}
+
+% Section heading formatting
+\titleformat{\section}
+  {\Large\bfseries\color{accent}}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{6pt}
+
+% Tighten itemize spacing globally
+\setlist[itemize]{
+  itemsep=2pt,
+  topsep=2pt,
+  left=16pt
+}
+
+% A compact header block
+\newcommand{\name}[1]{\def\@name{#1}}
+\newcommand{\tagline}[1]{\def\@tagline{#1}}
+\newcommand{\contact}[1]{\def\@contact{#1}}
+\makeatletter
+\newcommand{\makeheader}{%
+  {\centering
+    {\Huge\bfseries \@name\par}
+    \vspace{2pt}
+    {\normalsize \@tagline\par}
+    \vspace{6pt}
+    {\small \@contact\par}
+  }\vspace{6pt}\par
+}
+\makeatother
+
+% Resume entry helpers
+% Experience/project entry row with right-aligned dates
+% Usage: \entry{Left Title}{Right Meta}
+\newcommand{\entry}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}Xr@{}}%
+    \textbf{#1} & {\footnotesize #2} \\
+  \end{tabularx}}
+
+% Subline (e.g., role, stack, location)
+\newcommand{\subline}[1]{\noindent{\itshape\footnotesize #1}\par}
+
+% Bullet item shorthand
+\newcommand{\itembullet}[1]{\item #1}
+
+% Education row: Degree -- School, Location (Years)
+% Usage: \education{Degree}{School}{Location}{Years}
+\newcommand{\education}[4]{%
+  \entry{#1 -- #2, #3}{#4}}
+
+% Skills line: Label: list
+% Usage: \skill{Label}{Values}
+\newcommand{\skill}[2]{\noindent\textbf{#1}: #2\par}
+
+% Document metadata
+\name{Your Name}
+\tagline{Job Title | Keywords that match your target role}
+\contact{City, ST | (123) 456-7890 | \href{mailto:you@example.com}{you@example.com} | \href{https://linkedin.com/in/yourhandle}{linkedin.com/in/yourhandle} | \href{https://github.com/yourhandle}{github.com/yourhandle}}
+
+\begin{document}
+\pagestyle{empty}
+\makeheader
+
+\section*{Summary}
+Results-driven \textbf{Job Title} with X+ years of experience in \textbf{domain/stack}. Proven impact: one sentence with concrete metrics (e.g., reduced processing time by 35\%, saving $500k annually). Seeking to bring expertise in \textbf{skill A}, \textbf{skill B} to \textbf{Target Company/Role}.
+
+\section*{Skills}
+\skill{Languages}{Python, TypeScript, Go}
+\skill{Frameworks}{React, Node.js, Django}
+\skill{Cloud/DevOps}{AWS (EC2, S3, Lambda), Docker, Terraform, CI/CD}
+\skill{Data}{PostgreSQL, Redis, Kafka, dbt}
+\skill{Other}{System design, performance tuning, mentoring}
+
+\section*{Experience}
+\entry{Company Name -- Team/Org}{City, ST | Jan 2021 -- Present}
+\subline{Senior Software Engineer}
+\begin{itemize}
+  \itembullet{Led migration from monolith to services, cutting mean lead time from 14 days to 2 days and improving deployment frequency 5x.}
+  \itembullet{Designed and shipped feature X serving N users/month, increasing conversion by 12\%.}
+  \itembullet{Optimized pipeline Y, reducing cost by 28\% via storage tiering and compute right-sizing.}
+\end{itemize}
+
+\entry{Previous Company}{City, ST | Jun 2018 -- Dec 2020}
+\subline{Software Engineer}
+\begin{itemize}
+  \itembullet{Built internal tooling that saved approx. 10 hours/week for a 15-person team (780 hours/year).}
+  \itembullet{Implemented SLOs and alerting, driving a 40\% drop in critical incidents over 2 quarters.}
+\end{itemize}
+
+\section*{Projects}
+\entry{Project Name -- \href{https://github.com/yourhandle/yourproject}{GitHub}}{Stack: Go, Postgres, Docker}
+\begin{itemize}
+  \itembullet{What it does in one line with the problem it solves and scale/usage if notable.}
+  \itembullet{Highlight one technical challenge and how you solved it.}
+\end{itemize}
+
+\section*{Education}
+\education{M.S. in Computer Science}{University Name}{City, ST}{2016 -- 2018}
+\education{B.S. in Computer Science}{University Name}{City, ST}{2012 -- 2016}
+
+\section*{Certifications (Optional)}
+\noindent AWS Certified Solutions Architect | GCP Professional Data Engineer
+
+\section*{Awards (Optional)}
+\noindent Employee of the Quarter (Q2 2023) | Best Paper Award (Conf 2022)
+
+% Keep to a single page by trimming bullets and sections as needed.
+
+\end{document}
